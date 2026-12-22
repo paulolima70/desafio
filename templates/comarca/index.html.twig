@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Comarca index{% endblock %}
+
+{% block body %}
+    <h1>Comarca index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for comarca in comarcas %}
+            <tr>
+                <td>{{ comarca.id }}</td>
+                <td>{{ comarca.nome }}</td>
+                <td>
+                    <a href="{{ path('app_comarca_show', {'id': comarca.id}) }}">show</a>
+                    <a href="{{ path('app_comarca_edit', {'id': comarca.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_comarca_new') }}">Create new</a>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Comarca{% endblock %}
+
+{% block body %}
+    <h1>Comarca</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ comarca.id }}</td>
+            </tr>
+            <tr>
+                <th>Nome</th>
+                <td>{{ comarca.nome }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_comarca_index') }}">back to list</a>
+
+    <a href="{{ path('app_comarca_edit', {'id': comarca.id}) }}">edit</a>
+
+    {{ include('comarca/_delete_form.html.twig') }}
+{% endblock %}

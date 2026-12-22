@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Comarca{% endblock %}
+
+{% block body %}
+    <h1>Edit Comarca</h1>
+
+    {{ include('comarca/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_comarca_index') }}">back to list</a>
+
+    {{ include('comarca/_delete_form.html.twig') }}
+{% endblock %}
