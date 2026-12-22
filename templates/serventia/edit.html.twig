@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Serventia{% endblock %}
+
+{% block body %}
+    <h1>Edit Serventia</h1>
+
+    {{ include('serventia/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_serventia_index') }}">back to list</a>
+
+    {{ include('serventia/_delete_form.html.twig') }}
+{% endblock %}

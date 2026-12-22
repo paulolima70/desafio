@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Serventia index{% endblock %}
+
+{% block body %}
+    <h1>Serventia index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>Comarca</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for serventium in serventias %}
+            <tr>
+                <td>{{ serventium.id}}</td>
+                <td>{{ serventium.nome}}</td>
+                <td>{{ serventium.comarca.nome }}</td>
+                <td>
+                    <a href="{{ path('app_serventia_show', {'id': serventium.id}) }}">show</a>
+                    <a href="{{ path('app_serventia_edit', {'id': serventium.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_serventia_new') }}">Create new</a>
+{% endblock %}
