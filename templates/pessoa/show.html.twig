@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pessoa{% endblock %}
+
+{% block body %}
+    <h1>Pessoa</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ pessoa.id }}</td>
+            </tr>
+            <tr>
+                <th>Nome</th>
+                <td>{{ pessoa.nome }}</td>
+            </tr>
+            <tr>
+                <th>CpfCnpj</th>
+                <td>{{ pessoa.cpfCnpj }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_pessoa_index') }}">back to list</a>
+
+    <a href="{{ path('app_pessoa_edit', {'id': pessoa.id}) }}">edit</a>
+
+    {{ include('pessoa/_delete_form.html.twig') }}
+{% endblock %}

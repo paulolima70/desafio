@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pessoa index{% endblock %}
+
+{% block body %}
+    <h1>Pessoa index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>CpfCnpj</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for pessoa in pessoas %}
+            <tr>
+                <td>{{ pessoa.id }}</td>
+                <td>{{ pessoa.nome }}</td>
+                <td>{{ pessoa.cpfCnpj }}</td>
+                <td>
+                    <a href="{{ path('app_pessoa_show', {'id': pessoa.id}) }}">show</a>
+                    <a href="{{ path('app_pessoa_edit', {'id': pessoa.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_pessoa_new') }}">Create new</a>
+{% endblock %}
