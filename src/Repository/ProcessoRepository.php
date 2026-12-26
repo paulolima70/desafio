@@ -16,28 +16,32 @@ class ProcessoRepository extends ServiceEntityRepository
         parent::__construct($registry, Processo::class);
     }
 
-//    /**
-//     * @return Processo[] Returns an array of Processo objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('p')
-//            ->andWhere('p.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('p.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    /**
+     * @return Processo[]
+     */
+    public function buscarParaRelatorio(int $comarcaId, string $situacao, string $dataInicio, string $dataFim): array
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->innerJoin('p.serventia', 's')->addSelect('s')
+            ->innerJoin('s.comarca', 'c')->addSelect('c')
+            ->orderBy('p.dataDistribuicao', 'DESC');
 
-//    public function findOneBySomeField($value): ?Processo
-//    {
-//        return $this->createQueryBuilder('p')
-//            ->andWhere('p.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        if ($comarcaId > 0) {
+            $qb->andWhere('c.id = :comarca')->setParameter('comarca', $comarcaId);
+        }
+
+        if ($situacao !== '') {
+            $qb->andWhere('p.situacao = :situacao')->setParameter('situacao', $situacao);
+        }
+
+        if ($dataInicio !== '') {
+            $qb->andWhere('p.dataDistribuicao >= :inicio')->setParameter('inicio', $dataInicio);
+        }
+
+        if ($dataFim !== '') {
+            $qb->andWhere('p.dataDistribuicao <= :fim')->setParameter('fim', $dataFim);
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 }

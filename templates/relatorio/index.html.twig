@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+{% block title %}Relatório de processos{% endblock %}
+{% block body %}
+
+<h1>Relatório de processos</h1>
+
+<form method="get" action="{{ path('app_relatorio') }}">
+
+<label>Comarca
+
+<select name="comarca">
+
+<option value="">Todas</option>
+
+{% for comarca in comarcas %}
+
+<option value="{{ comarca.id }}" {{ comarca.id == filtros.comarca ? 'selected' : '' }}>{{ comarca.nome }}</option>
+
+{% endfor %}
+
+</select>
+
+</label>
+
+<label>Situação
+
+<select name="situacao">
+
+<option value="">Todas</option>
+
+{% for situacao in ['Ativo', 'Suspenso', 'Arquivado'] %}
+
+<option value="{{ situacao }}" {{ situacao == filtros.situacao ? 'selected' : '' }}>{{ situacao }}</option>
+
+{% endfor %}
+
+</select>
+
+</label>
+
+<label>De <input type="date" name="inicio" value="{{ filtros.inicio }}"></label>
+
+<label>Até <input type="date" name="fim" value="{{ filtros.fim }}"></label>
+
+<button type="submit">Filtrar</button>
+
+<a href="{{ path('app_relatorio') }}">Limpar</a>
+
+</form>
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>Número</th>
+
+<th>Classe</th>
+
+<th>Distribuição</th>
+
+<th>Situação</th>
+
+<th>Comarca</th>
+
+<th>Serventia</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for processo in processos %}
+
+<tr>
+
+<td>{{ processo.numero }}</td>
+
+<td>{{ processo.classe }}</td>
+
+<td>{{ processo.dataDistribuicao ? processo.dataDistribuicao|date('d/m/Y') : '' }}</td>
+
+<td>{{ processo.situacao }}</td>
+
+<td>{{ processo.serventia.comarca.nome }}</td>
+
+<td>{{ processo.serventia.nome }}</td>
+
+</tr>
+
+{% else %}
+
+<tr>
+
+<td colspan="6">Nenhum processo encontrado</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<p>Total: {{ processos|length }}</p>
+{% endblock %}
