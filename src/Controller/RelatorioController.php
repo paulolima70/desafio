@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Repository\ComarcaRepository;
 use App\Repository\ProcessoRepository;
+use App\Service\PdfService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,6 +17,7 @@ final class RelatorioController extends AbstractController
         Request $request,
         ProcessoRepository $processoRepository,
         ComarcaRepository $comarcaRepository,
+        PdfService $pdfService,
     ): Response {
         $filtros = [
             'comarca' => (int) $request->query->get('comarca', ''),
@@ -30,6 +32,18 @@ final class RelatorioController extends AbstractController
             $filtros['inicio'],
             $filtros['fim'],
         );
+
+        // Se o pedido foi de PDF, devolve o documento em vez da tela
+        if ($request->query->get('formato') === 'pdf') {
+            $html = $this->renderView('relatorio/pdf.html.twig', [
+                'processos' => $processos,
+            ]);
+
+            return new Response($pdfService->gerar($html), 200, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="relatorio.pdf"',
+            ]);
+        }
 
         return $this->render('relatorio/index.html.twig', [
             'processos' => $processos,

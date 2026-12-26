@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<style>
+
+body { font-family: "DejaVu Sans", sans-serif; font-size: 11px; }
+
+h1 { font-size: 16px; margin-bottom: 4px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+
+th, td { border: 1px solid #999; padding: 4px; text-align: left; }
+
+th { background: #eeeeee; }
+
+</style>
+</head>
+<body>
+
+<h1>Relatório de Processos</h1>
+
+<p>Gerado em {{ "now"|date("d/m/Y H:i", "America/Sao_Paulo") }}</p>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Número</th>
+
+<th>Classe</th>
+
+<th>Serventia</th>
+
+<th>Comarca</th>
+
+<th>Distribuição</th>
+
+<th>Situação</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for processo in processos %}
+
+<tr>
+
+<td>{{ processo.numero }}</td>
+
+<td>{{ processo.classe }}</td>
+
+<td>{{ processo.serventia.nome }}</td>
+
+<td>{{ processo.serventia.comarca.nome }}</td>
+
+<td>{{ processo.dataDistribuicao ? processo.dataDistribuicao|date('d/m/Y') : '' }}</td>
+
+<td>{{ processo.situacao }}</td>
+
+</tr>
+
+{% else %}
+
+<tr><td colspan="6">Nenhum processo encontrado.</td></tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<p>Total: {{ processos|length }} processo(s)</p>
+</body>
+</html>
