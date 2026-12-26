@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Parte{% endblock %}
+
+{% block body %}
+    <h1>Create new Parte</h1>
+
+    {{ include('parte/_form.html.twig') }}
+
+    <a href="{{ path('app_parte_index') }}">back to list</a>
+{% endblock %}

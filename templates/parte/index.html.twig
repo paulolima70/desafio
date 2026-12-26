@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Partes{% endblock %}
+
+{% block body %}
+    <h1>Partes</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Polo</th>
+                <th>Processo</th>
+                <th>Pessoa</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for parte in partes %}
+            <tr>
+                <td>{{ parte.id }}</td>
+                <td>{{ parte.polo }}</td>
+                <td>{{ parte.processo.numero }}</td>
+                <td>{{ parte.pessoa.nome }}</td>
+                <td>
+                    <a href="{{ path('app_parte_show', {'id': parte.id}) }}">Ver</a>
+                    <a href="{{ path('app_parte_edit', {'id': parte.id}) }}">Editar</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">Nenhuma parte cadastrada</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_parte_new') }}">Nova parte</a>
+{% endblock %}

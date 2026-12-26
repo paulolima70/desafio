@@ -1,19 +1,20 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Processo index{% endblock %}
+{% block title %}Processos{% endblock %}
 
 {% block body %}
-    <h1>Processo index</h1>
+    <h1>Processos</h1>
 
     <table class="table">
         <thead>
             <tr>
                 <th>Id</th>
-                <th>Numero</th>
+                <th>Número</th>
                 <th>Classe</th>
-                <th>DataDistribuicao</th>
-                <th>Situacao</th>
-                <th>actions</th>
+                <th>Distribuição</th>
+                <th>Situação</th>
+                <th>Serventia</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -22,20 +23,21 @@
                 <td>{{ processo.id }}</td>
                 <td>{{ processo.numero }}</td>
                 <td>{{ processo.classe }}</td>
-                <td>{{ processo.dataDistribuicao ? processo.dataDistribuicao|date('Y-m-d') : '' }}</td>
+                <td>{{ processo.dataDistribuicao ? processo.dataDistribuicao|date('d/m/Y') : '' }}</td>
                 <td>{{ processo.situacao }}</td>
+                <td>{{ processo.serventia.nome }}</td>
                 <td>
-                    <a href="{{ path('app_processo_show', {'id': processo.id}) }}">show</a>
-                    <a href="{{ path('app_processo_edit', {'id': processo.id}) }}">edit</a>
+                    <a href="{{ path('app_processo_show', {'id': processo.id}) }}">Ver</a>
+                    <a href="{{ path('app_processo_edit', {'id': processo.id}) }}">Editar</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="6">no records found</td>
+                <td colspan="7">Nenhum processo cadastrado</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_processo_new') }}">Create new</a>
+    <a href="{{ path('app_processo_new') }}">Novo processo</a>
 {% endblock %}
