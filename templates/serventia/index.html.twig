@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Serventia index{% endblock %}
+{% block title %}Serventias{% endblock %}
 
 {% block body %}
-    <h1>Serventia index</h1>
+    <h1>Serventias</h1>
 
     <table class="table">
         <thead>
@@ -11,7 +11,7 @@
                 <th>Id</th>
                 <th>Nome</th>
                 <th>Comarca</th>
-                <th>actions</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -21,8 +21,8 @@
                 <td>{{ serventium.nome}}</td>
                 <td>{{ serventium.comarca.nome }}</td>
                 <td>
-                    <a href="{{ path('app_serventia_show', {'id': serventium.id}) }}">show</a>
-                    <a href="{{ path('app_serventia_edit', {'id': serventium.id}) }}">edit</a>
+                    <a href="{{ path('app_serventia_show', {'id': serventium.id}) }}">ver</a>
+                    <a href="{{ path('app_serventia_edit', {'id': serventium.id}) }}">editar</a>
                 </td>
             </tr>
         {% else %}
@@ -33,5 +33,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_serventia_new') }}">Create new</a>
+    <a href="{{ path('app_serventia_new') }}">Novo cadastro</a>
 {% endblock %}

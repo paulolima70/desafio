@@ -1,9 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Pessoa index{% endblock %}
+{% block title %}Pessoas{% endblock %}
 
 {% block body %}
-    <h1>Pessoa index</h1>
+    <h1>Pessoas</h1>
 
     <table class="table">
         <thead>
@@ -11,7 +11,7 @@
                 <th>Id</th>
                 <th>Nome</th>
                 <th>CpfCnpj</th>
-                <th>actions</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -21,8 +21,8 @@
                 <td>{{ pessoa.nome }}</td>
                 <td>{{ pessoa.cpfCnpj }}</td>
                 <td>
-                    <a href="{{ path('app_pessoa_show', {'id': pessoa.id}) }}">show</a>
-                    <a href="{{ path('app_pessoa_edit', {'id': pessoa.id}) }}">edit</a>
+                    <a href="{{ path('app_pessoa_show', {'id': pessoa.id}) }}">ver</a>
+                    <a href="{{ path('app_pessoa_edit', {'id': pessoa.id}) }}">editar</a>
                 </td>
             </tr>
         {% else %}
@@ -33,5 +33,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_pessoa_new') }}">Create new</a>
+    <a href="{{ path('app_pessoa_new') }}">Novo cadastro</a>
 {% endblock %}

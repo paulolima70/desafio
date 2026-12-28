@@ -1,16 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Comarca index{% endblock %}
+{% block title %}Comarcas{% endblock %}
 
 {% block body %}
-    <h1>Comarca index</h1>
+    <h1>Comarcas</h1>
 
     <table class="table">
         <thead>
             <tr>
                 <th>Id</th>
                 <th>Nome</th>
-                <th>actions</th>
+                <th>Ações</th>
             </tr>
         </thead>
         <tbody>
@@ -19,8 +19,8 @@
                 <td>{{ comarca.id }}</td>
                 <td>{{ comarca.nome }}</td>
                 <td>
-                    <a href="{{ path('app_comarca_show', {'id': comarca.id}) }}">show</a>
-                    <a href="{{ path('app_comarca_edit', {'id': comarca.id}) }}">edit</a>
+                    <a href="{{ path('app_comarca_show', {'id': comarca.id}) }}">ver</a>
+                    <a href="{{ path('app_comarca_edit', {'id': comarca.id}) }}">editar</a>
                 </td>
             </tr>
         {% else %}
@@ -31,5 +31,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_comarca_new') }}">Create new</a>
+    <a href="{{ path('app_comarca_new') }}">Novo cadastro</a>
 {% endblock %}
