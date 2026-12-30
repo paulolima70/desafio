@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Comarca;
 use App\Form\ComarcaType;
 use App\Repository\ComarcaRepository;
+use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -72,8 +73,13 @@ final class ComarcaController extends AbstractController
     public function delete(Request $request, Comarca $comarca, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$comarca->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($comarca);
-            $entityManager->flush();
+            try {
+                $entityManager->remove($comarca);
+                $entityManager->flush();
+                $this->addFlash('success', 'Comarca excluída.');
+            } catch (ForeignKeyConstraintViolationException) {
+                $this->addFlash('danger', 'Não é possível excluir: esta comarca tem serventias ligadas a ela.');
+            }
         }
 
         return $this->redirectToRoute('app_comarca_index', [], Response::HTTP_SEE_OTHER);
