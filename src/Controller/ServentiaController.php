@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Serventia;
 use App\Form\ServentiaType;
 use App\Repository\ServentiaRepository;
+use Doctrine\DBAL\Exception\ForeignKeyConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -71,10 +72,13 @@ final class ServentiaController extends AbstractController
     #[Route('/{id}', name: 'app_serventia_delete', methods: ['POST'])]
     public function delete(Request $request, Serventia $serventium, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$serventium->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($serventium);
-            $entityManager->flush();
-        }
+            try {
+                $entityManager->remove($serventium);
+                $entityManager->flush();
+                $this->addFlash('success', 'Serventia excluída.');
+            } catch (ForeignKeyConstraintViolationException) {
+                $this->addFlash('danger', 'Não é possível excluir: esta sernemtia tem processos ligadas a ela.');
+            }
 
         return $this->redirectToRoute('app_serventia_index', [], Response::HTTP_SEE_OTHER);
     }
